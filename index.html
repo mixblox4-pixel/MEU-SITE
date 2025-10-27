@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Site de Jogos</title>scaut games
+    <style>
+        body {t
+            font-family: Arial, sans-serif;
+            background-color: #1e1e2f;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #f39c12;
+        }
+        .game-button {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 18px;
+            color: #fff;
+            background-color: #3498db;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .game-button:hover {
+            background-color: #2980b9;
+        }
+        .game-container {
+            margin-top: 30px;
+        }
+        .hidden {
+            display: none;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+        }
+        #dice-result {
+            font-size: 24px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bem-vindo ao Meu Site de Jogos!</h1>
+    <p>Escolha um jogo para jogar:</p>
+
+    <button class="game-button" onclick="showGame('guess')">Jogo de Adivinhação</button>
+    <button class="game-button" onclick="showGame('dice')">Jogo do Dado</button>
+    <button class="game-button" onclick="showGame('clicker')">Jogo Clicker</button>
+
+    <div class="game-container">
+
+        <!-- Jogo de Adivinhação -->
+        <div id="guess" class="hidden">
+            <h2>Jogo de Adivinhação</h2>
+            <p>Adivinhe um número de 1 a 10:</p>
+            <input type="number" id="guess-input" min="1" max="10">
+            <button onclick="checkGuess()">Chutar</button>
+            <p id="guess-result"></p>
+        </div>
+
+        <!-- Jogo do Dado -->
+        <div id="dice" class="hidden">
+            <h2>Jogo do Dado</h2>
+            <button onclick="rollDice()">Lançar o dado</button>
+            <p id="dice-result"></p>
+        </div>
+
+        <!-- Jogo Clicker -->
+        <div id="clicker" class="hidden">
+            <h2>Jogo Clicker</h2>
+            <p>Clique no botão o máximo de vezes que conseguir!</p>
+            <a href="https://www.scautgames.com"
+            <button onclick="clickCounter()">Clique!</button>
+            <p>Cliques: <span id="click-count">0</span></p>
+        </div>
+
+    </div>
+
+    <footer style="margin-top:50px;">
+        <p>&copy; 2025 Meu Site de Jogos</p>
+    </footer>
+
+    <script>
+        // Mostrar o jogo selecionado
+        function showGame(gameId) {
+            const games = ['guess', 'dice', 'clicker'];
+            games.forEach(g => document.getElementById(g).classList.add('hidden'));
+            document.getElementById(gameId).classList.remove('hidden');
+        }
+
+        // Jogo de Adivinhação
+        const secretNumber = Math.floor(Math.random() * 10) + 1;
+        function checkGuess() {
+            const userGuess = parseInt(document.getElementById('guess-input').value);
+            const result = document.getElementById('guess-result');
+            if(userGuess === secretNumber) {
+                result.textContent = 'Parabéns! Você acertou!';
+            } else {
+                result.textContent = 'Errou! Tente novamente.';
+            }
+        }
+
+        // Jogo do Dado
+        function rollDice() {
+            const roll = Math.floor(Math.random() * 6) + 1;
+            document.getElementById('dice-result').textContent = `Você tirou: ${roll}`;
+        }
+
+        // Jogo Clicker
+        let clicks = 0;
+        function clickCounter() {
+            clicks++;
+            document.getElementById('click-count').textContent = clicks;
+        }
+    </script>
+</body>
+</html>
